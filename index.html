@@ -10,6 +10,7 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#2b3ae6" />
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
@@ -126,6 +127,8 @@
     .secao { padding: 120px 0; }
     .secao h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -0.04em; font-weight: 900; margin: 0 0 16px; font-variation-settings: "wdth" 120; max-width: 16ch; }
     .secao .intro { color: var(--apagado); max-width: 50ch; margin: 0 0 48px; font-size: 1.15rem; }
+    #apps { padding-top: 64px; }
+    .oculto { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .app {
       --cor: var(--cobalto);
       display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center;
@@ -203,10 +206,7 @@
     <header class="topo">
       <div class="envolve">
         <a class="marca" href="#" aria-label="Lucca Secco, início">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="15" fill="#fff"/>
-            <path d="M8 36 V56 H28 M56 28 V8 H36 M41 22.5 C38.5 18 23 17 23 25 C23 32.5 41 30.5 41 39 C41 47.5 25.5 48 22.5 42.5" fill="none" stroke="#2b3ae6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#fff"/><g transform="translate(12.9 17.8) scale(.7)"><g fill="none" stroke-width="14"><path d="M20 62A16 16 0 0 0 36 78H70A16 16 0 0 0 70 46H64" stroke="#0d1033"/><path d="M20 7V62M64 46H59A16 16 0 0 1 59 14H76" stroke="#2b3ae6"/><path d="M76 14H86" stroke="#d6ff3d"/></g></g></svg>
           luccasecco
         </a>
         <nav aria-label="Principal">
@@ -299,8 +299,7 @@
   <main class="papel">
     <section class="secao" id="apps" aria-labelledby="titulo-apps">
       <div class="envolve">
-        <h2 id="titulo-apps">Três produtos, três públicos.</h2>
-        <p class="intro">Nutrição infantil, natação e cuidado de pessoas idosas. Cada app tem marca, usuários e propósito próprios.</p>
+        <h2 id="titulo-apps" class="oculto">Os apps</h2>
 
         <article class="app pequenutri">
           <div>
