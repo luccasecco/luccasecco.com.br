@@ -3,108 +3,354 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lucca Guedes Secco Ltda</title>
-  <meta name="description" content="LUCCA GUEDES SECCO LTDA — desenvolvimento de aplicativos. CNPJ 48.502.708/0001-77. São José, SC." />
+  <title>Lucca Secco · Aplicativos</title>
+  <meta name="description" content="Aplicativos para iPhone e Android, do esboço à loja: Pequenutri, Filipina e Lia & Leo. LUCCA GUEDES SECCO LTDA, CNPJ 48.502.708/0001-77, São José (SC)." />
+  <meta property="og:title" content="Lucca Secco · Aplicativos" />
+  <meta property="og:description" content="Aplicativos para iPhone e Android, do esboço à loja." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fbfaf7;
-      --surface: #ffffff;
-      --text: #1d1d1b;
-      --muted: #5f5e59;
-      --line: #e6e3dc;
-      --accent: #1f5f8b;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #131312;
-        --surface: #1c1c1a;
-        --text: #f1efea;
-        --muted: #aaa79f;
-        --line: #2f2e2b;
-        --accent: #7fb6dc;
-      }
+      --fundo: #fafafa;
+      --branco: #ffffff;
+      --tinta: #171717;
+      --apagado: #5f5f5f;
+      --fio: #e8e8e8;
+      --azul: #1f6feb;
+      color-scheme: light;
     }
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--fundo);
+      color: var(--tinta);
+      font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-variation-settings: "wdth" 100;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    main { max-width: 760px; margin: 0 auto; padding: 56px 20px 40px; }
-    header h1 { font-size: 1.6rem; letter-spacing: 0.01em; margin: 0 0 4px; }
-    header p { margin: 0; color: var(--muted); }
-    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 48px 0 16px; }
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
-    dt { color: var(--muted); }
-    dd { margin: 0; }
-    a { color: var(--accent); }
-    ul.apps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    ul.apps li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-    ul.apps h3 { margin: 0 0 4px; font-size: 1.1rem; }
-    ul.apps p { margin: 0 0 8px; color: var(--muted); }
-    .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.95rem; }
-    .soon { font-size: 0.9rem; color: var(--muted); }
-    footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; border-radius: 8px; }
+    .envolve { width: min(1200px, 100% - 40px); margin-inline: auto; }
+
+    /* Cabeçalho */
+    .topo {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 250, 250, .8);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    .topo.rolou { border-bottom-color: var(--fio); }
+    .topo .envolve { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+    .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.08rem; letter-spacing: -0.01em; font-variation-settings: "wdth" 116; }
+    .marca svg { width: 28px; height: 28px; }
+    .topo nav { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+    .topo nav a.link { text-decoration: none; color: var(--apagado); padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s; }
+    .topo nav a.link:hover { color: var(--tinta); background: #efefef; }
+    .botao {
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+      min-height: 40px; padding: 0 18px; border-radius: 999px;
+      background: var(--tinta); color: var(--branco); text-decoration: none; font-weight: 600; font-size: .95rem;
+      transition: background .2s;
+    }
+    .botao:hover { background: #383838; }
+    .botao.claro { background: var(--branco); color: var(--tinta); border: 1px solid var(--fio); }
+    .botao.claro:hover { background: #f2f2f2; }
+    @media (max-width: 640px) { .topo nav .link { display: none; } }
+
+    /* Herói */
+    .heroi { position: relative; overflow: hidden; }
+    .heroi .envolve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: min(780px, calc(100vh - 64px)); padding-block: 56px; }
+    .heroi h1 {
+      margin: 0 0 22px; max-width: 12ch;
+      font-size: clamp(2.7rem, 5.6vw, 4.9rem); line-height: 1; letter-spacing: -0.04em; font-weight: 650;
+      font-variation-settings: "wdth" 108;
+    }
+    .heroi .chamada { color: var(--apagado); max-width: 40ch; margin: 0 0 34px; font-size: 1.2rem; line-height: 1.55; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .acoes .botao { min-height: 48px; padding: 0 22px; font-size: 1rem; }
+
+    /* O símbolo gigante, só em contorno, aceso pela luz que segue o ponteiro */
+    .palco { position: relative; display: grid; place-items: center; }
+    .simbolo { width: min(560px, 100%); height: auto; overflow: visible; }
+    .simbolo .contorno-base { fill: none; stroke: #e2e2e2; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .simbolo .contorno-luz { fill: none; stroke: url(#luz); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .simbolo .miolo { fill: none; stroke: var(--fundo); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Apps */
+    .secao { padding: 120px 0; }
+    .secao h2 {
+      font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; margin: 0 0 16px;
+      font-variation-settings: "wdth" 108; max-width: 18ch;
+    }
+    .secao .intro { color: var(--apagado); max-width: 52ch; margin: 0 0 56px; font-size: 1.15rem; }
+    .vitrine { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .cartao {
+      --x: 50%; --y: 50%; --o: 0;
+      position: relative; overflow: hidden; isolation: isolate;
+      border-radius: 24px; border: 1px solid var(--fio); background: var(--branco);
+      padding: 32px 32px 0; display: grid; grid-template-rows: auto 1fr;
+      transition: box-shadow .3s;
+    }
+    .cartao:hover { box-shadow: 0 24px 60px -30px rgba(0,0,0,.25); }
+    .cartao::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(480px circle at var(--x) var(--y), var(--tom), transparent 60%);
+      opacity: var(--o); transition: opacity .35s;
+    }
+    .cartao::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: radial-gradient(300px circle at var(--x) var(--y), var(--tom-forte), transparent 65%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: var(--o); transition: opacity .35s;
+    }
+    .cartao.pequenutri { --tom: rgba(139, 43, 226, .10); --tom-forte: #8b2be2; grid-row: span 2; }
+    .cartao.filipina   { --tom: rgba(11, 106, 160, .10); --tom-forte: #0b6aa0; }
+    .cartao.liaeleo    { --tom: rgba(196, 88, 58, .10); --tom-forte: #c4583a; }
+    .cabeca { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .cabeca img { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+    .cabeca h3 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; line-height: 1.1; font-weight: 650; font-variation-settings: "wdth" 108; }
+    .cabeca span { display: block; color: var(--apagado); font-size: .95rem; }
+    .cartao p { margin: 0 0 20px; max-width: 46ch; color: #3d3d3d; }
+    .estado { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .estado a {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid var(--fio); background: var(--fundo); text-decoration: none; font-weight: 600; font-size: .95rem;
+      transition: border-color .2s, background .2s;
+    }
+    .estado a:hover { border-color: #c9c9c9; background: var(--branco); }
+    .selo { display: inline-flex; align-items: center; gap: 8px; color: var(--apagado); font-size: .95rem; }
+    .selo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #bdbdbd; }
+    .selo.no-ar { color: #137a45; font-weight: 600; }
+    .selo.no-ar::before { background: #1db463; box-shadow: 0 0 0 4px rgba(29,180,99,.15); }
+    .tela {
+      align-self: end; justify-self: center; width: min(320px, 80%);
+      border-radius: 32px 32px 0 0; border: 8px solid var(--tinta); border-bottom: 0;
+      overflow: hidden; background: var(--tinta);
+      transform: translateY(var(--sobe, 0px)); transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .tela img { width: 100%; height: auto; }
+    .cartao.pequenutri .tela { width: min(370px, 82%); }
+    .cartao.filipina .tela, .cartao.liaeleo .tela { width: min(250px, 66%); max-height: 250px; }
+    .cartao:hover .tela { --sobe: -8px; }
+
+    /* Empresa */
+    .empresa { border-top: 1px solid var(--fio); }
+    .empresa .envolve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+    .empresa p { color: var(--apagado); max-width: 46ch; margin: 0 0 18px; font-size: 1.1rem; }
+    .empresa p a { color: var(--tinta); }
+    .ficha { border: 1px solid var(--fio); border-radius: 20px; padding: 28px 30px; background: var(--branco); }
+    .ficha dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 14px 28px; }
+    .ficha dt { color: var(--apagado); }
+    .ficha dd { margin: 0; font-weight: 500; }
+    .rodape { border-top: 1px solid var(--fio); color: var(--apagado); padding: 26px 0 40px; font-size: .95rem; }
+    .rodape .envolve { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+    @media (max-width: 900px) {
+      .heroi .envolve { grid-template-columns: 1fr; min-height: 0; padding-block: 40px 72px; }
+      .palco { order: -1; }
+      .simbolo { width: min(340px, 80%); }
+      .vitrine { grid-template-columns: 1fr; }
+      .cartao.pequenutri { grid-row: auto; }
+      .empresa .envolve { grid-template-columns: 1fr; gap: 32px; }
+    }
     @media (max-width: 480px) {
-      dl { grid-template-columns: 1fr; gap: 2px; }
-      dd { margin-bottom: 10px; }
+      .secao { padding: 80px 0; }
+      .cartao { padding: 26px 22px 0; border-radius: 20px; }
+      .ficha dl { grid-template-columns: 1fr; gap: 2px; }
+      .ficha dd { margin-bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <header class="topo" id="topo">
+    <div class="envolve">
+      <a class="marca" href="#" aria-label="Lucca Secco, início">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="15" fill="#171717"/>
+          <path d="M8 36 V56 H28 M56 28 V8 H36 M41 22.5 C38.5 18 23 17 23 25 C23 32.5 41 30.5 41 39 C41 47.5 25.5 48 22.5 42.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        luccasecco
+      </a>
+      <nav aria-label="Principal">
+        <a class="link" href="#apps">Apps</a>
+        <a class="link" href="#empresa">Empresa</a>
+        <a class="botao" href="mailto:lucca@luccasecco.com.br">Contato</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <header>
-      <h1>LUCCA GUEDES SECCO LTDA</h1>
-      <p>Desenvolvimento de aplicativos</p>
-    </header>
-
-    <section aria-labelledby="empresa">
-      <h2 id="empresa">Empresa</h2>
-      <dl>
-        <dt>Razão social</dt>
-        <dd>LUCCA GUEDES SECCO LTDA</dd>
-        <dt>CNPJ</dt>
-        <dd>48.502.708/0001-77</dd>
-        <dt>Sede</dt>
-        <dd>São José, SC, Brasil</dd>
-        <dt>Contato</dt>
-        <dd><a href="mailto:lucca@luccasecco.com.br">lucca@luccasecco.com.br</a></dd>
-      </dl>
+    <section class="heroi" id="heroi" aria-labelledby="titulo">
+      <div class="envolve">
+        <div>
+          <h1 id="titulo">Aplicativos, do esboço à loja.</h1>
+          <p class="chamada">Sou o Lucca Secco. Minha empresa cria, publica e mantém aplicativos para iPhone e Android. Cada um é um produto próprio, feito para um público diferente.</p>
+          <div class="acoes">
+            <a class="botao" href="#apps">Ver os apps</a>
+            <a class="botao claro" href="mailto:lucca@luccasecco.com.br">Escrever para mim</a>
+          </div>
+        </div>
+        <div class="palco" aria-hidden="true">
+          <svg class="simbolo" id="simbolo" viewBox="0 0 64 64">
+            <defs>
+              <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="44" cy="20" r="24">
+                <stop offset="0" stop-color="#1f6feb" />
+                <stop offset=".45" stop-color="#5b9bff" />
+                <stop offset="1" stop-color="#5b9bff" stop-opacity="0" />
+              </radialGradient>
+              <path id="traco" d="M8 36 V56 H28 M56 28 V8 H36 M41 22.5 C38.5 18 23 17 23 25 C23 32.5 41 30.5 41 39 C41 47.5 25.5 48 22.5 42.5" />
+            </defs>
+            <use href="#traco" class="contorno-base" />
+            <use href="#traco" class="contorno-luz" />
+            <use href="#traco" class="miolo" />
+          </svg>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="apps">
-      <h2 id="apps">Aplicativos</h2>
-      <ul class="apps">
-        <li>
-          <h3>Pequenutri</h3>
-          <p>Nutrição infantil com a família e a nutricionista juntas, todos os dias.</p>
-          <div class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.pequenutri.app">Google Play</a>
-            <a href="https://apps.apple.com/br/app/id6814578338">App Store</a>
-          </div>
-        </li>
-        <li>
-          <h3>Lia &amp; Leo</h3>
-          <p>A Lia e o Leo fazem companhia a quem você ama, lembram dos remédios e contam a você, toda semana, o que vale uma ligação.</p>
-          <div class="links">
-            <a href="https://liaeleo.com">liaeleo.com</a>
-            <span class="soon">Em breve nas lojas</span>
-          </div>
-        </li>
-        <li>
-          <h3>Filipina</h3>
-          <p>Treino de natação.</p>
-          <div class="links">
-            <span class="soon">Em breve nas lojas</span>
-          </div>
-        </li>
-      </ul>
+    <section class="secao" id="apps" aria-labelledby="titulo-apps">
+      <div class="envolve">
+        <h2 id="titulo-apps">Três produtos, três públicos.</h2>
+        <p class="intro">Nutrição infantil, natação e cuidado de pessoas idosas. Cada app tem marca, usuários e propósito próprios.</p>
+
+        <div class="vitrine">
+          <article class="cartao pequenutri">
+            <div>
+              <div class="cabeca">
+                <img src="assets/pequenutri-icone.webp" alt="" width="52" height="52" />
+                <div><h3>Pequenutri</h3><span>Nutrição materno-infantil</span></div>
+              </div>
+              <p>Para clínicas de nutrição e as famílias que elas atendem. Plano alimentar, introdução alimentar, curvas de crescimento e conversa direta com a nutricionista.</p>
+              <div class="estado">
+                <span class="selo no-ar">Disponível</span>
+                <a href="https://play.google.com/store/apps/details?id=com.pequenutri.app">Google Play</a>
+                <a href="https://apps.apple.com/br/app/id6814578338">App Store</a>
+              </div>
+            </div>
+            <div class="tela"><img src="assets/pequenutri-tela.webp" alt="Tela inicial do Pequenutri para a família" width="560" height="1211" loading="lazy" /></div>
+          </article>
+
+          <article class="cartao filipina">
+            <div>
+              <div class="cabeca">
+                <img src="assets/filipina-icone.webp" alt="" width="52" height="52" />
+                <div><h3>Filipina</h3><span>Treino de natação</span></div>
+              </div>
+              <p>Para equipes de natação. O técnico monta e acompanha os treinos, e o atleta vê o treino do dia, a semana e os melhores tempos.</p>
+              <div class="estado"><span class="selo">Em breve na Google Play e na App Store</span></div>
+            </div>
+            <div class="tela"><img src="assets/filipina-tela.webp" alt="Tela inicial do Filipina para o atleta" width="560" height="1120" loading="lazy" /></div>
+          </article>
+
+          <article class="cartao liaeleo">
+            <div>
+              <div class="cabeca">
+                <img src="assets/liaeleo-icone.webp" alt="" width="52" height="52" />
+                <div><h3>Lia &amp; Leo</h3><span>Companhia para pessoas idosas</span></div>
+              </div>
+              <p>A Lia e o Leo conversam com a pessoa idosa, lembram dos remédios e avisam a família quando algo preocupa.</p>
+              <div class="estado">
+                <a href="https://liaeleo.com">liaeleo.com</a>
+                <span class="selo">Em breve nas lojas</span>
+              </div>
+            </div>
+            <div class="tela"><img src="assets/liaeleo-tela.webp" alt="Início do Lia &amp; Leo para a família" width="560" height="1130" loading="lazy" /></div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      © 2026 LUCCA GUEDES SECCO LTDA · CNPJ 48.502.708/0001-77
-    </footer>
+    <section class="secao empresa" id="empresa" aria-labelledby="titulo-empresa">
+      <div class="envolve">
+        <div>
+          <h2 id="titulo-empresa">A empresa</h2>
+          <p>A LUCCA GUEDES SECCO LTDA fica em São José (SC), existe desde 2022 e publica os próprios aplicativos na Google Play e na App Store.</p>
+          <p>Para falar comigo, escreva para <a href="mailto:lucca@luccasecco.com.br">lucca@luccasecco.com.br</a>.</p>
+        </div>
+        <div class="ficha">
+          <dl>
+            <dt>Razão social</dt>
+            <dd>LUCCA GUEDES SECCO LTDA</dd>
+            <dt>CNPJ</dt>
+            <dd>48.502.708/0001-77</dd>
+            <dt>Sede</dt>
+            <dd>São José, SC, Brasil</dd>
+            <dt>Contato</dt>
+            <dd>lucca@luccasecco.com.br</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="rodape">
+    <div class="envolve">
+      <span>© 2026 LUCCA GUEDES SECCO LTDA</span>
+      <span>CNPJ 48.502.708/0001-77</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var simbolo = document.getElementById("simbolo");
+      var luz = document.getElementById("luz");
+      var topo = document.getElementById("topo");
+
+      // A luz do símbolo segue o ponteiro pela página inteira, com um leve atraso
+      var alvo = { x: 44, y: 20 }, atual = { x: 44, y: 20 }, rodando = false;
+      function pinta() { luz.setAttribute("cx", atual.x.toFixed(2)); luz.setAttribute("cy", atual.y.toFixed(2)); }
+      function passo() {
+        atual.x += (alvo.x - atual.x) * 0.1;
+        atual.y += (alvo.y - atual.y) * 0.1;
+        pinta();
+        if (Math.abs(alvo.x - atual.x) > 0.02 || Math.abs(alvo.y - atual.y) > 0.02) requestAnimationFrame(passo);
+        else rodando = false;
+      }
+      function mira(ev) {
+        var ctm = simbolo.getScreenCTM();
+        if (!ctm) return;
+        var p = simbolo.createSVGPoint();
+        p.x = ev.clientX; p.y = ev.clientY;
+        var s = p.matrixTransform(ctm.inverse());
+        alvo.x = s.x; alvo.y = s.y;
+        if (calmo) { atual.x = alvo.x; atual.y = alvo.y; pinta(); return; }
+        if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+      }
+      window.addEventListener("pointermove", mira, { passive: true });
+      window.addEventListener("pointerdown", mira, { passive: true });
+
+      // Cartões: a borda acende na cor de cada app, seguindo o ponteiro
+      document.querySelectorAll(".cartao").forEach(function (c) {
+        c.addEventListener("pointermove", function (ev) {
+          var r = c.getBoundingClientRect();
+          c.style.setProperty("--x", (ev.clientX - r.left) + "px");
+          c.style.setProperty("--y", (ev.clientY - r.top) + "px");
+          c.style.setProperty("--o", "1");
+        });
+        c.addEventListener("pointerleave", function () { c.style.setProperty("--o", "0"); });
+      });
+
+      function rolou() { topo.classList.toggle("rolou", window.scrollY > 8); }
+      window.addEventListener("scroll", rolou, { passive: true });
+      rolou();
+    })();
+  </script>
 </body>
 </html>
