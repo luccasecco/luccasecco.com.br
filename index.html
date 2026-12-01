@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lucca Guedes Secco Ltda</title>
+  <meta name="description" content="LUCCA GUEDES SECCO LTDA — desenvolvimento de aplicativos. CNPJ 48.502.708/0001-77. São José, SC." />
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --text: #1d1d1b;
+      --muted: #5f5e59;
+      --line: #e6e3dc;
+      --accent: #1f5f8b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131312;
+        --surface: #1c1c1a;
+        --text: #f1efea;
+        --muted: #aaa79f;
+        --line: #2f2e2b;
+        --accent: #7fb6dc;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 20px 40px; }
+    header h1 { font-size: 1.6rem; letter-spacing: 0.01em; margin: 0 0 4px; }
+    header p { margin: 0; color: var(--muted); }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 48px 0 16px; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+    dt { color: var(--muted); }
+    dd { margin: 0; }
+    a { color: var(--accent); }
+    ul.apps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    ul.apps li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    ul.apps h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    ul.apps p { margin: 0 0 8px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.95rem; }
+    .soon { font-size: 0.9rem; color: var(--muted); }
+    footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 480px) {
+      dl { grid-template-columns: 1fr; gap: 2px; }
+      dd { margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LUCCA GUEDES SECCO LTDA</h1>
+      <p>Desenvolvimento de aplicativos</p>
+    </header>
+
+    <section aria-labelledby="empresa">
+      <h2 id="empresa">Empresa</h2>
+      <dl>
+        <dt>Razão social</dt>
+        <dd>LUCCA GUEDES SECCO LTDA</dd>
+        <dt>CNPJ</dt>
+        <dd>48.502.708/0001-77</dd>
+        <dt>Sede</dt>
+        <dd>São José, SC, Brasil</dd>
+        <dt>Contato</dt>
+        <dd><a href="mailto:lucca@luccasecco.com.br">lucca@luccasecco.com.br</a></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="apps">
+      <h2 id="apps">Aplicativos</h2>
+      <ul class="apps">
+        <li>
+          <h3>Pequenutri</h3>
+          <p>Nutrição infantil com a família e a nutricionista juntas, todos os dias.</p>
+          <div class="links">
+            <a href="https://play.google.com/store/apps/details?id=com.pequenutri.app">Google Play</a>
+            <a href="https://apps.apple.com/br/app/id6814578338">App Store</a>
+          </div>
+        </li>
+        <li>
+          <h3>Lia &amp; Leo</h3>
+          <p>A Lia e o Leo fazem companhia a quem você ama, lembram dos remédios e contam a você, toda semana, o que vale uma ligação.</p>
+          <div class="links">
+            <a href="https://liaeleo.com">liaeleo.com</a>
+            <span class="soon">Em breve nas lojas</span>
+          </div>
+        </li>
+        <li>
+          <h3>Filipina</h3>
+          <p>Treino de natação.</p>
+          <div class="links">
+            <span class="soon">Em breve nas lojas</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 LUCCA GUEDES SECCO LTDA · CNPJ 48.502.708/0001-77
+    </footer>
+  </main>
+</body>
+</html>
